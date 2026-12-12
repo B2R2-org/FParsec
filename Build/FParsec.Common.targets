@@ -22,9 +22,11 @@
 
   <PropertyGroup Condition="'$(FParsecNuGet)' == 'true'">
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <PackageReadmeFile>readme.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup Condition="'$(FParsecNuGet)' == 'true'">
     <None Include="$(MSBuildThisFileDirectory)\fparsec-license.txt" Pack="true" PackagePath="LICENSE.txt" />
+    <None Include="$(MSBuildThisFileDirectory)\..\readme.md" Pack="true" PackagePath="readme.md" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(FParsecNuGet)' == 'true'">

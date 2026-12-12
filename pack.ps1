@@ -11,7 +11,7 @@ Param(
 
 $ErrorActionPreference = 'Stop'
 
-$configSuffices = $('-LowTrust') # The non-LowTrust version currently doesn't pass the tests.
+$configSuffices = $('-LowTrust') # Only the LowTrust version is packaged.
 
 $testTargetFrameworks = @{''          = $('net11.0')
                           '-LowTrust' = $('net10.0', 'net11.0')}

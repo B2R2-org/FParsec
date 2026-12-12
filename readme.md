@@ -1,5 +1,7 @@
 # FParsec
 
+This is the fork of [FParsec](https://github.com/stephan-tolksdorf/fparsec) that the [B2R2](https://b2r2.org) project maintains for Native AOT. It compiles without reflection, its .NET 10 and .NET 11 assemblies are marked AOT-compatible, and it is published on NuGet as [B2R2.FParsec](https://www.nuget.org/packages/B2R2.FParsec).
+
 FParsec is a [parser combinator](https://en.wikipedia.org/wiki/Parser_combinator) library for [F#](http://fsharp.org/).
 
 With FParsec you can implement [recursive‐descent](https://en.wikipedia.org/wiki/Recursive_descent_parser) text parsers for [formal grammars](https://en.wikipedia.org/wiki/Formal_grammar).

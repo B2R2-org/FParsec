@@ -36,8 +36,8 @@
     <Authors>Stephan Tolksdorf</Authors>
     <Copyright>Copyright © Stephan Tolksdorf</Copyright>
     <Product>FParsec</Product>
-    <PackageProjectUrl>http://www.quanttec.com/fparsec/</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/stephan-tolksdorf/fparsec</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/B2R2-org/FParsec</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/B2R2-org/FParsec</RepositoryUrl>
   </PropertyGroup>
 
 </Project>
