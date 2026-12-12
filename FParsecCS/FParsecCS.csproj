@@ -5,5 +5,11 @@
   </PropertyGroup>
 
   <Import Project="FParsecCS.targets" />
-  
+
+  <!-- The CharStream of this build clones its decoder with the serialization
+       API, which .NET 8 made obsolete. -->
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);SYSLIB0050</NoWarn>
+  </PropertyGroup>
+
 </Project>
