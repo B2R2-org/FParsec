@@ -623,7 +623,20 @@ let testPrimitives() =
 
     testChain()
 
+let testReplyEquality() =
+    let equalReplies (x: 'a) (y: 'a) =
+        let r1, r2 = Reply(x), Reply(y)
+        (r1 = r2) |> True
+        r1.GetHashCode() |> Equal (r2.GetHashCode())
+    equalReplies [|1; 2|] [|1; 2|]
+    equalReplies (1, "a") (1, "a")
+    equalReplies (struct (1, nan)) (struct (1, nan))
+    equalReplies [nan] [nan]
+    (Reply([|1|]) = Reply([|2|])) |> False
+    (Reply((1, "a")) = Reply((1, "b"))) |> False
+
 
 let run() =
     testPrimitives()
+    testReplyEquality()
 
