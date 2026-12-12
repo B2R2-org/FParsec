@@ -2,31 +2,69 @@ name: Build and test
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 
 jobs:
   build-and-test-low-trust:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v5
+    # The package has .NET 10 and .NET 11 assemblies, and the tests run each
+    # of them, so both runtimes are installed.
     - name: Setup .NET
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v5
       with:
-        global-json-file: global.json
+        dotnet-version: |
+          10.0.x
+          11.0.x
+    # Only the library is built with warnings as errors, because the tests
+    # have warnings of their own.
+    - name: Build Low-Trust library
+      run: dotnet build FParsec/FParsec-LowTrust.fsproj -c Release-LowTrust -p:Platform=AnyCPU -warnaserror
     - name: Build Low-Trust version
       run: dotnet build Test/Test-LowTrust.fsproj -c Release-LowTrust -p:Platform=AnyCPU
-    - name: Test Low-Trust version
-      run: dotnet run --no-build --project Test/Test-LowTrust.fsproj -c Release-LowTrust -p:Platform=AnyCPU
+    - name: Test Low-Trust version on .NET 10
+      run: dotnet run --no-build --project Test/Test-LowTrust.fsproj -c Release-LowTrust -p:Platform=AnyCPU -f net10.0
+    - name: Test Low-Trust version on .NET 11
+      run: dotnet run --no-build --project Test/Test-LowTrust.fsproj -c Release-LowTrust -p:Platform=AnyCPU -f net11.0
     - name: Build samples for Low-Trust version
       run: dotnet build FParsec-LowTrust.sln -c Release-LowTrust -p:Platform=AnyCPU
+    # Packing is what a release does, so it is checked here rather than first
+    # going wrong on a tagged commit.
+    - name: Pack Low-Trust version
+      run: dotnet pack FParsec/FParsec-LowTrust.fsproj -c Release-LowTrust -p:Platform=AnyCPU -p:FParsecNuGet=true -o nupkgs
+
+  # The test suite cannot run under Native AOT, so a small program stands in
+  # for it: publishing it fails on any warning about FParsec, and running it
+  # checks that the compiled parsers work.
+  aot-check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [net10.0, net11.0]
+    steps:
+    - uses: actions/checkout@v5
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 11.0.x
+    - name: Publish with Native AOT
+      run: dotnet publish AotCheck/AotCheck.fsproj -c Release-LowTrust -f ${{ matrix.framework }} -r linux-x64 -o aot
+    - name: Run the published program
+      run: ./aot/AotCheck
 
   build-and-test-non-low-trust:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v5
     - name: Setup .NET
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 11.0.x
+    - name: Build non-Low-Trust library
+      run: dotnet build FParsec/FParsec.fsproj -c Release -p:Platform=AnyCPU -warnaserror
     - name: Build non-Low-Trust version
       run: dotnet build Test/Test.fsproj -c Release -p:Platform=AnyCPU
     - name: Test non-Low-Trust version
