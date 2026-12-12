@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Publishing this program compiles all of FParsec ahead of time and fails
+       on any warning, from Native AOT or from the analyzers of the FParsec
+       build, which is why the references hand down warnings as errors.
+       Running the program then checks that the compiled parsers work.
+       Publish it with the Release-LowTrust configuration, for example:
+       dotnet publish AotCheck/AotCheck.fsproj -c Release-LowTrust -f net11.0 -r linux-x64 -->
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <PublishAot>true</PublishAot>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OtherFlags>--reflectionfree</OtherFlags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FParsec\FParsec-LowTrust.fsproj" AdditionalProperties="TreatWarningsAsErrors=true" />
+    <ProjectReference Include="..\FParsecCS\FParsecCS-LowTrust.csproj" AdditionalProperties="TreatWarningsAsErrors=true" />
+    <TrimmerRootAssembly Include="FParsec" />
+    <TrimmerRootAssembly Include="FParsecCS" />
+  </ItemGroup>
+
+</Project>
