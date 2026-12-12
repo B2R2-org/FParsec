@@ -1308,6 +1308,13 @@ let testUserStateParsers() =
     reply.Status |> Equal Error
     reply.Error  |> Equal NoErrorMessages
 
+let testParserResultToString() =
+    run pint32 "42" |> string |> Equal "Success: 42"
+    run (pchar 'a' >>% ()) "a" |> string |> Equal "Success: ()"
+    match run (pchar 'a') "b" with
+    | Failure(msg, _, _) as result -> string result |> Equal ("Failure:\n" + msg)
+    | Success _ -> Fail()
+
 let run() =
     testCharParsers()
     testAnyNoneOf()
@@ -1320,4 +1327,5 @@ let run() =
     testNumberParsers()
     testFollowedBy()
     testUserStateParsers()
+    testParserResultToString()
 

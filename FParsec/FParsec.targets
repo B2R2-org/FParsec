@@ -5,7 +5,7 @@
     <RootNamespace>FParsec</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Tailcalls>false</Tailcalls>
-    <OtherFlags>/nooptimizationdata</OtherFlags>
+    <OtherFlags>--reflectionfree /nooptimizationdata</OtherFlags>
   </PropertyGroup>
 
   <PropertyGroup>

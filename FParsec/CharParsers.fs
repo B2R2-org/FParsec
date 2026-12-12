@@ -46,13 +46,14 @@ type ParserResult<'Result,'UserState> =
      | Success of 'Result * 'UserState * Position
      | Failure of string * ParserError * 'UserState
      with
-        member private t.StructuredFormatDisplay =
+        member private t.StructuredFormatDisplay = t.ToString()
+        override t.ToString() =
             match t with
             | Success(r,_,_) ->
                 if typeof<'Result> = typeof<unit> then "Success: ()"
-                else sprintf "Success: %A" r
+                else "Success: " + string r
             | Failure(msg,_,_) ->
-                sprintf "Failure:\n%s" msg
+                "Failure:\n" + msg
 
 let internal applyParser (parser: Parser<'Result,'UserState>) (stream: CharStream<'UserState>) =
     let reply = parser stream
