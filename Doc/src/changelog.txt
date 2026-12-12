@@ -1,12 +1,17 @@
 ﻿[section Changelog]
 [no-subsection-numbers]
 
-[section#v2_0 Version 2.0, 2022-11-01]
+[section#v2_0 Version 2.0, 2026-12-12]
 - Dropped support for .NET Framework 4.5 and PCL and switched to using .NET 6.
 - Changed NuGet build to always enable code signing. [url "https://github.com/stephan-tolksdorf/fparsec/pull/55" Contributed] by Radek Krahl -- thanks Radek!
 - Norman Krämer [url "https://github.com/stephan-tolksdorf/fparsec/pull/54" fixed] an error in the `CharStream.Skip` documentation -- thanks Norman! 
 - Nathan Adams [url "https://github.com/stephan-tolksdorf/fparsec/pull/56" fixed] a typo in the User's Guide -- thanks Nathan!
 - Theodore Tsirpanis [url "https://github.com/stephan-tolksdorf/fparsec/pull/92" optimized and cleaned-up] the codebase, taking advantage of new framework and langauge features and removing PCL support -- thanks Theodore!
+- FParsec is now published as the `B2R2.FParsec` NuGet package, built from the [url "https://github.com/B2R2-org/FParsec" fork] that the [url "https://b2r2.org" B2R2] project maintains for Native AOT. Only the Low-Trust version is packaged.
+- Added .NET 10 and .NET 11 assemblies to the NuGet package and marked them AOT-compatible. A small program now checks FParsec under Native AOT, and the tests run on .NET 10 and .NET 11.
+- FParsec is now compiled with `--reflectionfree`, and `Reply` equality no longer creates its comparers through reflection.
+- **Behaviour change**: `ParserResult.ToString` now prints the result of a successful parser with its own `ToString` method instead of `%A`, so that, for example, a string result is no longer printed in quotes.
+- The non-Low-Trust version now targets .NET 11 and uses `RuntimeHelpers.GetUninitializedObject` instead of the obsolete `FormatterServices.GetUninitializedObject`.
 
 [/section]
 
