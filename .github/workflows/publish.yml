@@ -43,11 +43,14 @@ jobs:
       id: login
       with:
         user: ${{ secrets.NUGET_USER }}
+    # No --skip-duplicate: nuget.org also answers 409 when it refuses a new
+    # package, as for an ID under a prefix reserved by another owner, and the
+    # option reports every 409 as an existing version, so a refused push
+    # would pass.
     - name: Push
       env:
         TOKEN: ${{ steps.login.outputs.NUGET_API_KEY }}
       run: |
         dotnet nuget push *.nupkg \
           --source "https://api.nuget.org/v3/index.json" \
-          --api-key ${TOKEN} \
-          --skip-duplicate
+          --api-key ${TOKEN}
