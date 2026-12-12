@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 $configSuffices = $('-LowTrust') # The non-LowTrust version currently doesn't pass the tests.
 
 $testTargetFrameworks = @{''          = $('net6')
-                          '-LowTrust' = $('net6')}
+                          '-LowTrust' = $('net10.0', 'net11.0')}
 
 function invoke([string] $cmd) {
     echo ''
@@ -38,6 +38,6 @@ foreach ($configSuffix in $configSuffices) {
     invoke "dotnet pack FParsec/FParsec$configSuffix.fsproj $props -o ""$pwd\nupkgs"""
     invoke "dotnet build Test/Test$configSuffix.fsproj $props -v n"
     foreach ($tf in $testTargetFrameworks[$configSuffix]) {
-        invoke "dotnet run --no-build --project Test/Test$configSuffix.fsproj $props"
+        invoke "dotnet run --no-build --project Test/Test$configSuffix.fsproj $props -f $tf"
     }
 }
