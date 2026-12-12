@@ -13,7 +13,7 @@ $ErrorActionPreference = 'Stop'
 
 $configSuffices = $('-LowTrust') # The non-LowTrust version currently doesn't pass the tests.
 
-$testTargetFrameworks = @{''          = $('net6')
+$testTargetFrameworks = @{''          = $('net11.0')
                           '-LowTrust' = $('net10.0', 'net11.0')}
 
 function invoke([string] $cmd) {
